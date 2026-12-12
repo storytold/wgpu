@@ -42,6 +42,12 @@ Bottom level categories:
 
 ## Unreleased
 
+### Bug Fixes
+
+#### DX12
+
+- Keep text and thin lines sharp in restored DX12 windows by disabling swap-chain stretching for HWND targets. By @YarilaFox in [#1](https://github.com/storytold/wgpu/pull/1).
+
 ## v30.0.2 (2026-11-12)
 
 ### Bug Fixes
