@@ -173,6 +173,8 @@ impl<'a> DeviceAllocationContext<'a> {
         let is_cpu_write = desc.usage.contains(wgt::BufferUses::MAP_WRITE);
 
         let location = match (is_cpu_read, is_cpu_write) {
+            // The same memory pool as `CpuToGpu`, with write-back instead of write-combined pages.
+            (_, true) if self.shared.private_caps.write_back_uploads => MemoryLocation::GpuToCpu,
             (true, true) => MemoryLocation::CpuToGpu,
             (true, false) => MemoryLocation::GpuToCpu,
             (false, true) => MemoryLocation::CpuToGpu,

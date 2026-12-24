@@ -42,6 +42,12 @@ Bottom level categories:
 
 ## Unreleased
 
+### Performance
+
+#### DX12
+
+- Use write-back instead of write-combined memory for mappable upload buffers on software adapters (WARP), which read it back on the CPU. By @davidmann4.
+
 ## v30.0.1 (2026-08-21)
 
 ### Bug Fixes

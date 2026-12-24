@@ -447,6 +447,7 @@ impl super::Adapter {
             } else {
                 super::MemoryArchitecture::NonUnified
             },
+            write_back_uploads: info.device_type == wgt::DeviceType::Cpu,
             heap_create_not_zeroed,
             casting_fully_typed_format_supported,
             // See https://github.com/gfx-rs/wgpu/issues/3552

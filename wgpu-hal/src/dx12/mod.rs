@@ -674,6 +674,9 @@ struct PrivateCapabilities {
     #[allow(unused)]
     heterogeneous_resource_heaps: bool,
     memory_architecture: MemoryArchitecture,
+    /// The "GPU" is the CPU (WARP): it reads upload memory itself, which is hundreds
+    /// of times slower from write-combined pages than from cached ones.
+    write_back_uploads: bool,
     heap_create_not_zeroed: bool,
     casting_fully_typed_format_supported: bool,
     suballocation_supported: bool,
